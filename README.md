@@ -30,22 +30,23 @@ Harbor instance: [Savannah - Neuropix](https://savannah.ornl.gov/harbor/projects
 #### Build the dependencies image
 
 ```bash
-docker build --file etc/docker/ubuntu-24.04/Dockerfile.deps \
-  --tag allpix-squared-gui-deps:v1.2 \
-  --tag allpix-squared-gui-deps:latest \
-  --tag savannah.ornl.gov/neuropix/allpix-squared-gui-deps:v1.2 \
-  --tag savannah.ornl.gov/neuropix/allpix-squared-gui-deps:latest \
+UBUNTU_VERSION=24.04 # or 22.04
+docker build --file "etc/docker/ubuntu-${UBUNTU_VERSION}/Dockerfile.deps" \
+  --tag "allpix-squared-gui-deps:v1.2-ubuntu-${UBUNTU_VERSION}" \
+  --tag "allpix-squared-gui-deps:ubuntu-${UBUNTU_VERSION}" \
+  --tag "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:v1.2-ubuntu-${UBUNTU_VERSION}" \
+  --tag "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:ubuntu-${UBUNTU_VERSION}" \
   .
 ```
 ```bash
-docker push savannah.ornl.gov/neuropix/allpix-squared-gui-deps:v1.2
-docker push savannah.ornl.gov/neuropix/allpix-squared-gui-deps:latest
+docker push "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:v1.2-ubuntu-${UBUNTU_VERSION}"
+docker push "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:ubuntu-${UBUNTU_VERSION}"
 ```
 
 #### Build Allpix<sup>2</sup> image
 
 ```bash
-docker build --file etc/docker/ubuntu-24.04/Dockerfile \
+docker build --file "etc/docker/ubuntu-${UBUNTU_VERSION}/Dockerfile" \
   --tag allpix-squared-gui:v1.2 \
   --tag allpix-squared-gui:latest \
   --tag savannah.ornl.gov/neuropix/allpix-squared-gui:v1.2 \

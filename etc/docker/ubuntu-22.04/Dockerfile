@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2018-2025 CERN and the Allpix Squared authors
 # SPDX-License-Identifier: MIT
 
-FROM allpix-squared-gui-deps:latest
+FROM allpix-squared-gui-deps:ubuntu-22.04
 LABEL maintainer="Aaron Young <youngar@ornl.gov>"
 ARG ALLPIX_BUILD_ENV="Docker"
 
