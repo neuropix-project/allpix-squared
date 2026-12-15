@@ -27,6 +27,9 @@
 
 using namespace allpix;
 
+/**
+ * @brief Default constructor implementation
+ */
 PixelHit::PixelHit(Pixel pixel,
                    double local_time,
                    double global_time,
@@ -36,6 +39,32 @@ PixelHit::PixelHit(Pixel pixel,
     : pixel_(std::move(pixel)), local_time_(local_time), global_time_(global_time), signal_(signal) {
 
     pixel_pulse_ = PointerWrapper<PixelPulse>(pixel_pulse);
+    pixel_charge_ = PointerWrapper<PixelCharge>(pixel_charge);
+    if(pixel_charge != nullptr) {
+        // Get the unique set of MC particles
+        std::set<const MCParticle*> unique_particles;
+        for(const auto& mc_particle : pixel_charge->mc_particles_) {
+            unique_particles.insert(mc_particle.get());
+        }
+        // Store the MC particle references
+        for(const auto& mc_particle : unique_particles) {
+            mc_particles_.emplace_back(mc_particle);
+        }
+    }
+}
+
+/**
+ * @brief Overloaded constructor implementation, including charge
+ * @details Used for NEUROPix project to retain 'hit_charge' and derive 'deposited_energy'. Can be removed entirely if these variables are not ultimately used in the analysis. Currently only implemented in CSADigitizerModule 
+ */
+PixelHit::PixelHit(Pixel pixel,
+                   double local_time,
+                   double global_time,
+                   double signal,
+                   long charge,
+                   const PixelCharge* pixel_charge)
+    : pixel_(std::move(pixel)), local_time_(local_time), global_time_(global_time), signal_(signal), charge_ (charge) {
+
     pixel_charge_ = PointerWrapper<PixelCharge>(pixel_charge);
     if(pixel_charge != nullptr) {
         // Get the unique set of MC particles

@@ -31,7 +31,7 @@ namespace allpix {
     class PixelHit : public Object {
     public:
         /**
-         * @brief Construct a digitized pixel hit
+         * @brief Construct a digitized pixel hit - default
          * @param pixel Object holding the information of the pixel
          * @param local_time Timing of the occurrence of the hit in local reference frame
          * @param global_time Timing of the occurrence of the hit in global reference frame
@@ -46,6 +46,23 @@ namespace allpix {
                  const PixelCharge* pixel_charge = nullptr,
                  const PixelPulse* pixel_pulse = nullptr);
 
+        /**
+         * @brief Construct a digitized pixel hit which includes input charge information directly. 
+         * @details Used for NEUROPix project to retain 'hit_charge' and derive 'deposited_energy'. Can be removed entirely if these variables are not ultimately used in the analysis. Currently only implemented in CSADigitizerModule
+         * @param pixel Object holding the information of the pixel
+         * @param local_time Timing of the occurrence of the hit in local reference frame
+         * @param global_time Timing of the occurrence of the hit in global reference frame
+         * @param signal Signal data produced by the digitizer
+         * @param charge Charge measured by pixel
+         * @param pixel_charge Pointer to the related pixel charge 
+         * pointed to pixel charge is intentionally left out - unused in downstream analysis
+         */
+        PixelHit(Pixel pixel,
+                 double local_time,
+                 double global_time,
+                 double signal,
+                 long charge,
+                 const PixelCharge* pixel_charge = nullptr);
         /**
          * @brief Get the pixel hit
          * @return Pixel indices in the grid
@@ -75,6 +92,12 @@ namespace allpix {
          * @return Digitized signal
          */
         double getSignal() const { return signal_; }
+
+        /**
+         * @brief Get the charge at the pixel
+         * @return Total charge stored
+         */
+        long getCharge() const { return charge_; }
 
         /**
          * @brief Get related pixel charge
@@ -110,7 +133,7 @@ namespace allpix {
         /**
          * @brief ROOT class definition
          */
-        ClassDefOverride(PixelHit, 7); // NOLINT
+        ClassDefOverride(PixelHit, 8); // NOLINT
         /**
          * @brief Default constructor for ROOT I/O
          */
@@ -124,6 +147,7 @@ namespace allpix {
         double local_time_{};
         double global_time_{};
         double signal_{};
+        long charge_{};
 
         PointerWrapper<PixelCharge> pixel_charge_;
         PointerWrapper<PixelPulse> pixel_pulse_;
