@@ -31,7 +31,7 @@ namespace allpix {
     class PixelHit : public Object {
     public:
         /**
-         * @brief Construct a digitized pixel hit
+         * @brief Construct a digitized pixel hit - default
          * @param pixel Object holding the information of the pixel
          * @param local_time Timing of the occurrence of the hit in local reference frame
          * @param global_time Timing of the occurrence of the hit in global reference frame
@@ -47,13 +47,15 @@ namespace allpix {
                  const PixelPulse* pixel_pulse = nullptr);
 
         /**
-         * @brief Construct a digitized pixel hit
+         * @brief Construct a digitized pixel hit which includes input charge information directly. 
+         * @details Used for NEUROPix project to retain 'hit_charge' and derive 'deposited_energy'. Can be removed entirely if these variables are not ultimately used in the analysis. Currently only implemented in CSADigitizerModule
          * @param pixel Object holding the information of the pixel
          * @param local_time Timing of the occurrence of the hit in local reference frame
          * @param global_time Timing of the occurrence of the hit in global reference frame
          * @param signal Signal data produced by the digitizer
          * @param charge Charge measured by pixel
-         * @param pixel_charge Optional pointer to the related pixel charge - not stored in output
+         * @param pixel_charge Pointer to the related pixel charge 
+         * pointed to pixel charge is intentionally left out - unused in downstream analysis
          */
         PixelHit(Pixel pixel,
                  double local_time,

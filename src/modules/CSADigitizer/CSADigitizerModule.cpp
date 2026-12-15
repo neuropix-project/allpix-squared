@@ -20,7 +20,6 @@
 #include <string>
 #include <tuple>
 #include <utility>
-#include <variant>
 #include <vector>
 
 #include <TFormula.h>
@@ -72,7 +71,6 @@ CSADigitizerModule::CSADigitizerModule(Configuration& config, Messenger* messeng
     config_.setDefault<bool>("sync_event_time", false);
     config_.setDefault<double>("tdc_offset", Units::get(0.0, "ns"));
     config_.setDefault<bool>("store_charge", false);
-
 
     if(model_ == DigitizerType::SIMPLE) {
         // defaults for the "simple" parametrisation
@@ -262,7 +260,6 @@ void CSADigitizerModule::run(Event* event) {
 
     // Loop through all pixels with charges
     std::vector<PixelHit> hits;
-
     std::vector<PixelPulse> pulses;
     for(const auto& pixel_charge : pixel_message->getData()) {
         auto pixel = pixel_charge.getPixel();
@@ -399,20 +396,20 @@ void CSADigitizerModule::run(Event* event) {
         }
 
         // Add the hit to the hitmap
-        if(store_charge_) {
+        if(store_charge_) { //Store long charge to PixelHit. Do not store pointer to PixelPulse (to save space in NEUROPix output ROOT files - PixelPulse not used). If future NEUROPix runs do not require charge to be saved, default constructor can be used and all changes to PixelHit.hpp/PixelHit.cpp can be reverted
              hits.emplace_back(
                 pixel, time, pixel_charge.getGlobalTime() + std::get<2>(arrival), charge, inputcharge, &pixel_charge);
             }
-        else{
+        else{ //Default PixelHit constructor
              hits.emplace_back(
                 pixel, time, pixel_charge.getGlobalTime() + std::get<2>(arrival), charge, &pixel_charge, &pulses.back());
             }
     }
 
     // Output summary and update statistics
-    LOG(INFO) << "Digitized " <<  hits.size() << " pixel hits";
+    LOG(INFO) << "Digitized " << hits.size() << " pixel hits";
 
-    if(!pulses.empty()) {
+    if(!pulses.empty()){
         // Create and dispatch hit message
         auto pulses_message = std::make_shared<PixelPulseMessage>(std::move(pulses), getDetector());
         messenger_->dispatchMessage(this, pulses_message, event);

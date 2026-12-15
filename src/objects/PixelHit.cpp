@@ -27,6 +27,9 @@
 
 using namespace allpix;
 
+/**
+ * @brief Default constructor implementation
+ */
 PixelHit::PixelHit(Pixel pixel,
                    double local_time,
                    double global_time,
@@ -50,6 +53,10 @@ PixelHit::PixelHit(Pixel pixel,
     }
 }
 
+/**
+ * @brief Overloaded constructor implementation, including charge
+ * @details Used for NEUROPix project to retain 'hit_charge' and derive 'deposited_energy'. Can be removed entirely if these variables are not ultimately used in the analysis. Currently only implemented in CSADigitizerModule 
+ */
 PixelHit::PixelHit(Pixel pixel,
                    double local_time,
                    double global_time,
