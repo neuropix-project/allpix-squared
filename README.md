@@ -27,34 +27,67 @@ See [allpix - Building Docker Images](https://allpix-squared.docs.cern.ch/docs/1
 
 Harbor instance: [Savannah - Neuropix](https://savannah.ornl.gov/harbor/projects/192/repositories)
 
-#### Build the dependencies image
+#### Set the versions
+
+Set these variables first; the build and push commands below use them.
+`IMAGE_VERSION` is the version of the GUI images, not of Allpix<sup>2</sup> itself. Increment it when publishing changed images.
+
+Bash:
 
 ```bash
-UBUNTU_VERSION=24.04 # or 22.04
-docker build --file "etc/docker/ubuntu-${UBUNTU_VERSION}/Dockerfile.deps" \
-  --tag "allpix-squared-gui-deps:v1.2-ubuntu-${UBUNTU_VERSION}" \
-  --tag "allpix-squared-gui-deps:ubuntu-${UBUNTU_VERSION}" \
-  --tag "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:v1.2-ubuntu-${UBUNTU_VERSION}" \
-  --tag "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:ubuntu-${UBUNTU_VERSION}" \
+export IMAGE_VERSION=v1.2
+export UBUNTU_VERSION=24.04 # or 22.04
+```
+
+Fish:
+
+```fish
+set -gx IMAGE_VERSION v1.2
+set -gx UBUNTU_VERSION 24.04 # or 22.04
+```
+
+All following commands are the same in Bash and Fish. Run the builds from the root of the repository.
+
+#### Build the dependencies image
+
+```shell
+docker build --file "etc/docker/ubuntu-$UBUNTU_VERSION/Dockerfile.deps" \
+  --tag "allpix-squared-gui-deps:$IMAGE_VERSION-ubuntu-$UBUNTU_VERSION" \
+  --tag "allpix-squared-gui-deps:ubuntu-$UBUNTU_VERSION" \
+  --tag "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:$IMAGE_VERSION-ubuntu-$UBUNTU_VERSION" \
+  --tag "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:ubuntu-$UBUNTU_VERSION" \
   .
 ```
-```bash
-docker push "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:v1.2-ubuntu-${UBUNTU_VERSION}"
-docker push "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:ubuntu-${UBUNTU_VERSION}"
+
+```shell
+docker push "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:$IMAGE_VERSION-ubuntu-$UBUNTU_VERSION"
+docker push "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:ubuntu-$UBUNTU_VERSION"
 ```
 
 #### Build Allpix<sup>2</sup> image
 
-```bash
-docker build --file "etc/docker/ubuntu-${UBUNTU_VERSION}/Dockerfile" \
-  --tag allpix-squared-gui:v1.2 \
+The Dockerfile starts from the local `allpix-squared-gui-deps:ubuntu-<version>` tag.
+If the dependencies image was not built on this machine, pull it from Harbor and tag it first:
+
+```shell
+docker pull "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:$IMAGE_VERSION-ubuntu-$UBUNTU_VERSION"
+docker tag "savannah.ornl.gov/neuropix/allpix-squared-gui-deps:$IMAGE_VERSION-ubuntu-$UBUNTU_VERSION" \
+  "allpix-squared-gui-deps:ubuntu-$UBUNTU_VERSION"
+```
+
+Build and push the image. The `latest` tag is shared between Ubuntu versions and points to whichever image was pushed last:
+
+```shell
+docker build --file "etc/docker/ubuntu-$UBUNTU_VERSION/Dockerfile" \
+  --tag "allpix-squared-gui:$IMAGE_VERSION-ubuntu-$UBUNTU_VERSION" \
   --tag allpix-squared-gui:latest \
-  --tag savannah.ornl.gov/neuropix/allpix-squared-gui:v1.2 \
+  --tag "savannah.ornl.gov/neuropix/allpix-squared-gui:$IMAGE_VERSION-ubuntu-$UBUNTU_VERSION" \
   --tag savannah.ornl.gov/neuropix/allpix-squared-gui:latest \
   .
 ```
-```bash
-docker push savannah.ornl.gov/neuropix/allpix-squared-gui:v1.2
+
+```shell
+docker push "savannah.ornl.gov/neuropix/allpix-squared-gui:$IMAGE_VERSION-ubuntu-$UBUNTU_VERSION"
 docker push savannah.ornl.gov/neuropix/allpix-squared-gui:latest
 ```
 

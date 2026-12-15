@@ -18,7 +18,7 @@ RUN mkdir -p /tmp/allpix-squared/build && \
           -DBUILD_DatabaseWriter=ON \
           -DBUILD_LCIOWriter=ON \
           -DBUILD_VisualizationGeant4=ON \
-          -DBUILDDepositionGenerator=ON \
+          -DBUILD_DepositionGenerator=ON \
           .. && \
     make -j`grep -c processor /proc/cpuinfo` && \
     make install && \
