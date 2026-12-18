@@ -48,7 +48,7 @@ RUN apt-get install -y libgl2ps-dev
 
 # Add layer for ROOT6
 ENV ROOT6_VERSION=6.40.02
-ENV PYTHONPATH="/usr/local/lib:$PYTHONPATH"
+ENV PYTHONPATH="/usr/local/lib"
 
 ENV ROOTSYS="/tmp/root6"
 RUN mkdir -p ${ROOTSYS}/src ${ROOTSYS}/build && \
