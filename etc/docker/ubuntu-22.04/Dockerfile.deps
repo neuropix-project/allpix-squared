@@ -46,6 +46,9 @@ RUN apt-get install -y \
 # Install packages for Aaron
 RUN apt-get install -y vim fish
 
+# Install ROOT OpenGL dependencies, gl2ps is required since ROOT is built with opengl=ON
+RUN apt-get install -y libgl2ps-dev
+
 # Add layer for ROOT6
 ENV ROOT6_VERSION=6.40.02
 ENV PYTHONPATH="/usr/local/lib:$PYTHONPATH"

@@ -35,14 +35,14 @@ Set these variables first; the build and push commands below use them.
 Bash:
 
 ```bash
-export IMAGE_VERSION=v1.2
+export IMAGE_VERSION=v1.3
 export UBUNTU_VERSION=24.04 # or 22.04
 ```
 
 Fish:
 
 ```fish
-set -gx IMAGE_VERSION v1.2
+set -gx IMAGE_VERSION v1.3
 set -gx UBUNTU_VERSION 24.04 # or 22.04
 ```
 
